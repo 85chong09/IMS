@@ -1,0 +1,129 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        String   @id @default(uuid())
+  username  String   @unique
+  password  String
+  name      String
+  email     String?
+  phone     String?
+  avatar    String?
+  status    Boolean  @default(true)
+  roleId    String?
+  storeId   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  role      Role?    @relation(fields: [roleId], references: [id], onDelete: SetNull)
+  store     Store?   @relation(fields: [storeId], references: [id], onDelete: SetNull)
+
+  @@map("users")
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String
+  code        String   @unique
+  description String?
+  permissions String   @default("[]")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+
+  @@map("roles")
+}
+
+model MaterialCategory {
+  id        String   @id @default(uuid())
+  name      String
+  code      String?
+  parentId  String?
+  sortOrder Int      @default(0)
+  status    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent    MaterialCategory? @relation("CategoryParent", fields: [parentId], references: [id], onDelete: Cascade)
+  children  MaterialCategory[] @relation("CategoryParent")
+  materials Material[]
+
+  @@map("material_categories")
+}
+
+model Material {
+  id          String   @id @default(uuid())
+  name        String
+  code        String?
+  spec        String?
+  unit        String
+  barcode     String?
+  image       String?
+  categoryId  String?
+  purchasePrice Float?
+  salePrice   Float?
+  minStock    Float?  @default(0)
+  maxStock    Float?
+  description String?
+  status      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category    MaterialCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+
+  @@map("materials")
+}
+
+model Store {
+  id          String   @id @default(uuid())
+  name        String
+  code        String?
+  contact     String?
+  phone       String?
+  address     String?
+  scale       String?
+  description String?
+  status      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  users       User[]
+
+  @@map("stores")
+}
+
+model Warehouse {
+  id          String   @id @default(uuid())
+  name        String
+  code        String?
+  manager     String?
+  phone       String?
+  address     String?
+  size        Float?
+  description String?
+  status      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("warehouses")
+}
+
+model PrintTemplate {
+  id          String   @id @default(uuid())
+  name        String
+  type        String
+  content     String
+  logo        String?
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("print_templates")
+}
