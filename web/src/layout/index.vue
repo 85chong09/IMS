@@ -79,6 +79,32 @@
           <el-menu-item index="/purchase/return">采购退货</el-menu-item>
           <el-menu-item index="/purchase/alert">库存提醒</el-menu-item>
         </el-sub-menu>
+
+        <el-sub-menu index="customer">
+          <template #title>
+            <el-icon><User /></el-icon>
+            <span>客户管理</span>
+          </template>
+          <el-menu-item index="/customer/list">客户列表</el-menu-item>
+        </el-sub-menu>
+
+        <el-sub-menu index="sales">
+          <template #title>
+            <el-icon><Sold /></el-icon>
+            <span>销售管理</span>
+          </template>
+          <el-menu-item index="/sales/order">销售订单</el-menu-item>
+          <el-menu-item index="/sales/outbound">销售出库</el-menu-item>
+          <el-menu-item index="/sales/return">销售售后</el-menu-item>
+        </el-sub-menu>
+
+        <el-sub-menu index="promotion">
+          <template #title>
+            <el-icon><Discount /></el-icon>
+            <span>促销活动</span>
+          </template>
+          <el-menu-item index="/promotion/price-level">价格等级</el-menu-item>
+        </el-sub-menu>
       </el-menu>
     </el-aside>
 
