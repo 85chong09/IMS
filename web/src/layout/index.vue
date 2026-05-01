@@ -60,6 +60,25 @@
           </template>
           <el-menu-item index="/print-template/list">模板列表</el-menu-item>
         </el-sub-menu>
+
+        <el-sub-menu index="supplier">
+          <template #title>
+            <el-icon><OfficeBuilding /></el-icon>
+            <span>供应商管理</span>
+          </template>
+          <el-menu-item index="/supplier/list">供应商列表</el-menu-item>
+        </el-sub-menu>
+
+        <el-sub-menu index="purchase">
+          <template #title>
+            <el-icon><ShoppingCart /></el-icon>
+            <span>采购管理</span>
+          </template>
+          <el-menu-item index="/purchase/order">采购订单</el-menu-item>
+          <el-menu-item index="/purchase/receipt">商品入库</el-menu-item>
+          <el-menu-item index="/purchase/return">采购退货</el-menu-item>
+          <el-menu-item index="/purchase/alert">库存提醒</el-menu-item>
+        </el-sub-menu>
       </el-menu>
     </el-aside>
 
