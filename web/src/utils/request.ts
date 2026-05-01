@@ -1,6 +1,7 @@
 import axios from 'axios'
 import { ElMessage } from 'element-plus'
 import router from '@/router'
+import { ROUTES } from '@/router/constants'
 
 const request = axios.create({
   baseURL: '/api',
@@ -28,7 +29,7 @@ request.interceptors.response.use(
     if (error.response) {
       if (error.response.status === 401) {
         localStorage.removeItem('token')
-        router.push('/login')
+        router.push(ROUTES.LOGIN)
         ElMessage.error('登录已过期，请重新登录')
       } else if (error.response.status === 403) {
         ElMessage.error('没有权限执行此操作')

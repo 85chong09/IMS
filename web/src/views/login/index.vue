@@ -42,6 +42,7 @@ import { reactive, ref } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import type { FormInstance, FormRules } from 'element-plus'
 import { useUserStore } from '@/store/user'
+import { ROUTES } from '@/router/constants'
 
 const router = useRouter()
 const route = useRoute()
@@ -69,7 +70,7 @@ const handleLogin = async () => {
       try {
         const success = await userStore.login(loginForm.username, loginForm.password)
         if (success) {
-          const redirect = route.query.redirect as string || '/'
+          const redirect = route.query.redirect as string || ROUTES.HOME
           router.push(redirect)
         }
       } finally {

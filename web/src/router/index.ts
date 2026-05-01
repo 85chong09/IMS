@@ -1,17 +1,18 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
 import { useUserStore } from '@/store/user'
+import { ROUTES } from '@/router/constants'
 
 const routes: RouteRecordRaw[] = [
   {
-    path: '/login',
+    path: ROUTES.LOGIN,
     name: 'Login',
     component: () => import('@/views/login/index.vue'),
     meta: { title: '登录' }
   },
   {
-    path: '/',
+    path: ROUTES.HOME,
     component: () => import('@/layout/index.vue'),
-    redirect: '/dashboard',
+    redirect: ROUTES.DASHBOARD,
     children: [
       {
         path: 'dashboard',
@@ -22,7 +23,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'material',
         name: 'Material',
-        redirect: '/material/list',
+        redirect: ROUTES.MATERIAL_LIST,
         meta: { title: '物料管理', icon: 'Goods' },
         children: [
           {
@@ -42,7 +43,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'system',
         name: 'System',
-        redirect: '/system/user',
+        redirect: ROUTES.SYSTEM_USER,
         meta: { title: '系统管理', icon: 'Setting' },
         children: [
           {
@@ -62,7 +63,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'store',
         name: 'Store',
-        redirect: '/store/list',
+        redirect: ROUTES.STORE_LIST,
         meta: { title: '门店管理', icon: 'OfficeBuilding' },
         children: [
           {
@@ -76,7 +77,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'warehouse',
         name: 'Warehouse',
-        redirect: '/warehouse/list',
+        redirect: ROUTES.WAREHOUSE_LIST,
         meta: { title: '仓库管理', icon: 'Warehouse' },
         children: [
           {
@@ -90,7 +91,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'print-template',
         name: 'PrintTemplate',
-        redirect: '/print-template/list',
+        redirect: ROUTES.PRINT_TEMPLATE_LIST,
         meta: { title: '打印模板', icon: 'Printer' },
         children: [
           {
@@ -104,7 +105,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'supplier',
         name: 'Supplier',
-        redirect: '/supplier/list',
+        redirect: ROUTES.SUPPLIER_LIST,
         meta: { title: '供应商管理', icon: 'OfficeBuilding' },
         children: [
           {
@@ -118,7 +119,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'purchase',
         name: 'Purchase',
-        redirect: '/purchase/order',
+        redirect: ROUTES.PURCHASE_ORDER,
         meta: { title: '采购管理', icon: 'ShoppingCart' },
         children: [
           {
@@ -150,7 +151,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'customer',
         name: 'Customer',
-        redirect: '/customer/list',
+        redirect: ROUTES.CUSTOMER_LIST,
         meta: { title: '客户管理', icon: 'User' },
         children: [
           {
@@ -164,7 +165,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'sales',
         name: 'Sales',
-        redirect: '/sales/order',
+        redirect: ROUTES.SALES_ORDER,
         meta: { title: '销售管理', icon: 'Goods' },
         children: [
           {
@@ -190,7 +191,7 @@ const routes: RouteRecordRaw[] = [
       {
         path: 'promotion',
         name: 'Promotion',
-        redirect: '/promotion/price-level',
+        redirect: ROUTES.PROMOTION_PRICE_LEVEL,
         meta: { title: '促销活动', icon: 'Discount' },
         children: [
           {
@@ -216,22 +217,22 @@ router.beforeEach(async (to, _from, next) => {
   const userStore = useUserStore()
   const token = localStorage.getItem('token')
   
-  if (to.path === '/login') {
+  if (to.path === ROUTES.LOGIN) {
     if (token) {
-      next({ path: '/' })
+      next({ path: ROUTES.HOME })
     } else {
       next()
     }
   } else {
     if (!token) {
-      next({ path: '/login', query: { redirect: to.fullPath } })
+      next({ path: ROUTES.LOGIN, query: { redirect: to.fullPath } })
     } else {
       if (!userStore.userInfo) {
         try {
           await userStore.getCurrentUser()
         } catch {
           localStorage.removeItem('token')
-          next({ path: '/login', query: { redirect: to.fullPath } })
+          next({ path: ROUTES.LOGIN, query: { redirect: to.fullPath } })
           return
         }
       }

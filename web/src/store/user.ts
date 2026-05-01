@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { authApi } from '@/api/auth'
 import router from '@/router'
+import { ROUTES } from '@/router/constants'
 import { ElMessage } from 'element-plus'
 
 export interface UserInfo {
@@ -50,7 +51,7 @@ export const useUserStore = defineStore('user', () => {
     userInfo.value = null
     permissions.value = []
     localStorage.removeItem('token')
-    router.push('/login')
+    router.push(ROUTES.LOGIN)
     ElMessage.success('已退出登录')
   }
 
