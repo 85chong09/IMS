@@ -8,6 +8,12 @@ import materialRoutes from './routes/materials';
 import storeRoutes from './routes/stores';
 import warehouseRoutes from './routes/warehouses';
 import printTemplateRoutes, { initDefaultTemplates } from './routes/printTemplates';
+import supplierRoutes from './routes/suppliers';
+import purchaseOrderRoutes from './routes/purchaseOrders';
+import purchaseReceiptRoutes from './routes/purchaseReceipts';
+import purchaseReturnRoutes from './routes/purchaseReturns';
+import inventoryRoutes from './routes/inventories';
+import inventoryAlertRoutes from './routes/inventoryAlerts';
 import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
@@ -25,6 +31,12 @@ app.use('/api/materials', materialRoutes);
 app.use('/api/stores', storeRoutes);
 app.use('/api/warehouses', warehouseRoutes);
 app.use('/api/print-templates', printTemplateRoutes);
+app.use('/api/suppliers', supplierRoutes);
+app.use('/api/purchase-orders', purchaseOrderRoutes);
+app.use('/api/purchase-receipts', purchaseReceiptRoutes);
+app.use('/api/purchase-returns', purchaseReturnRoutes);
+app.use('/api/inventories', inventoryRoutes);
+app.use('/api/inventory-alerts', inventoryAlertRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: '进销存系统后端服务运行正常' });

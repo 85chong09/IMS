@@ -100,6 +100,52 @@ const routes: RouteRecordRaw[] = [
             meta: { title: '模板列表' }
           }
         ]
+      },
+      {
+        path: 'supplier',
+        name: 'Supplier',
+        redirect: '/supplier/list',
+        meta: { title: '供应商管理', icon: 'OfficeBuilding' },
+        children: [
+          {
+            path: 'list',
+            name: 'SupplierList',
+            component: () => import('@/views/supplier/list.vue'),
+            meta: { title: '供应商列表' }
+          }
+        ]
+      },
+      {
+        path: 'purchase',
+        name: 'Purchase',
+        redirect: '/purchase/order',
+        meta: { title: '采购管理', icon: 'ShoppingCart' },
+        children: [
+          {
+            path: 'order',
+            name: 'PurchaseOrder',
+            component: () => import('@/views/purchase/order.vue'),
+            meta: { title: '采购订单' }
+          },
+          {
+            path: 'receipt',
+            name: 'PurchaseReceipt',
+            component: () => import('@/views/purchase/receipt.vue'),
+            meta: { title: '商品入库' }
+          },
+          {
+            path: 'return',
+            name: 'PurchaseReturn',
+            component: () => import('@/views/purchase/return.vue'),
+            meta: { title: '采购退货' }
+          },
+          {
+            path: 'alert',
+            name: 'InventoryAlert',
+            component: () => import('@/views/purchase/alert.vue'),
+            meta: { title: '库存提醒' }
+          }
+        ]
       }
     ]
   }

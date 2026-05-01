@@ -77,6 +77,13 @@ model Material {
   updatedAt   DateTime @updatedAt
 
   category    MaterialCategory? @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  supplierMaterials SupplierMaterial[]
+  purchaseOrderItems PurchaseOrderItem[]
+  purchaseReceiptItems PurchaseReceiptItem[]
+  purchaseReturnItems PurchaseReturnItem[]
+  inventories Inventory[]
+  inventoryTransactions InventoryTransaction[]
+  inventoryAlerts InventoryAlert[]
 
   @@map("materials")
 }
@@ -112,6 +119,13 @@ model Warehouse {
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
+  purchaseOrders PurchaseOrder[]
+  purchaseReceipts PurchaseReceipt[]
+  purchaseReturns PurchaseReturn[]
+  inventories Inventory[]
+  inventoryTransactions InventoryTransaction[]
+  inventoryAlerts InventoryAlert[]
+
   @@map("warehouses")
 }
 
@@ -126,4 +140,226 @@ model PrintTemplate {
   updatedAt   DateTime @updatedAt
 
   @@map("print_templates")
+}
+
+model Supplier {
+  id            String              @id @default(uuid())
+  name          String
+  code          String?
+  contact       String?
+  phone         String?
+  email         String?
+  address       String?
+  bankName      String?
+  bankAccount   String?
+  taxNumber     String?
+  rating        Float?              @default(5)
+  status        Boolean             @default(true)
+  description   String?
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+
+  purchaseOrders PurchaseOrder[]
+  supplierMaterials SupplierMaterial[]
+
+  @@map("suppliers")
+}
+
+model SupplierMaterial {
+  id            String    @id @default(uuid())
+  supplierId    String
+  materialId    String
+  purchasePrice Float
+  minOrderQty   Float?    @default(0)
+  leadTime      Int?
+  status        Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  supplier      Supplier  @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  material      Material  @relation(fields: [materialId], references: [id], onDelete: Cascade)
+
+  @@unique([supplierId, materialId])
+  @@map("supplier_materials")
+}
+
+model PurchaseOrder {
+  id             String               @id @default(uuid())
+  orderNo        String               @unique
+  supplierId     String
+  warehouseId    String?
+  status         String               @default("draft")
+  totalAmount    Float                @default(0)
+  shippingDate   DateTime?
+  estimatedArrivalDate DateTime?
+  actualArrivalDate DateTime?
+  logisticsCompany String?
+  trackingNo     String?
+  remark         String?
+  createdAt      DateTime             @default(now())
+  updatedAt      DateTime             @updatedAt
+  createdBy      String?
+
+  supplier       Supplier             @relation(fields: [supplierId], references: [id], onDelete: Restrict)
+  warehouse      Warehouse?           @relation(fields: [warehouseId], references: [id], onDelete: SetNull)
+  items          PurchaseOrderItem[]
+  receipts       PurchaseReceipt[]
+  returns        PurchaseReturn[]
+
+  @@map("purchase_orders")
+}
+
+model PurchaseOrderItem {
+  id              String         @id @default(uuid())
+  orderId         String
+  materialId      String
+  quantity        Float
+  unitPrice       Float
+  amount          Float
+  receivedQty     Float          @default(0)
+  returnedQty     Float          @default(0)
+  remark          String?
+
+  order           PurchaseOrder  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  material        Material       @relation(fields: [materialId], references: [id], onDelete: Restrict)
+  receiptItems    PurchaseReceiptItem[]
+  returnItems     PurchaseReturnItem[]
+
+  @@map("purchase_order_items")
+}
+
+model PurchaseReceipt {
+  id              String               @id @default(uuid())
+  receiptNo       String               @unique
+  orderId         String
+  warehouseId     String
+  status          String               @default("pending")
+  totalQty        Float                @default(0)
+  totalAmount     Float                @default(0)
+  receiptDate     DateTime             @default(now())
+  remark          String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  createdBy       String?
+
+  order           PurchaseOrder        @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  warehouse       Warehouse            @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+  items           PurchaseReceiptItem[]
+
+  @@map("purchase_receipts")
+}
+
+model PurchaseReceiptItem {
+  id              String          @id @default(uuid())
+  receiptId       String
+  orderItemId     String
+  materialId      String
+  quantity        Float
+  unitPrice       Float
+  amount          Float
+  remark          String?
+
+  receipt         PurchaseReceipt @relation(fields: [receiptId], references: [id], onDelete: Cascade)
+  orderItem       PurchaseOrderItem @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+  material        Material        @relation(fields: [materialId], references: [id], onDelete: Restrict)
+
+  @@map("purchase_receipt_items")
+}
+
+model PurchaseReturn {
+  id              String               @id @default(uuid())
+  returnNo        String               @unique
+  orderId         String
+  warehouseId     String
+  status          String               @default("draft")
+  totalQty        Float                @default(0)
+  totalAmount     Float                @default(0)
+  returnDate      DateTime             @default(now())
+  reason          String?
+  remark          String?
+  createdAt       DateTime             @default(now())
+  updatedAt       DateTime             @updatedAt
+  createdBy       String?
+
+  order           PurchaseOrder        @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  warehouse       Warehouse            @relation(fields: [warehouseId], references: [id], onDelete: Restrict)
+  items           PurchaseReturnItem[]
+
+  @@map("purchase_returns")
+}
+
+model PurchaseReturnItem {
+  id              String          @id @default(uuid())
+  returnId        String
+  orderItemId     String
+  materialId      String
+  quantity        Float
+  unitPrice       Float
+  amount          Float
+  reason          String?
+  remark          String?
+
+  return          PurchaseReturn  @relation(fields: [returnId], references: [id], onDelete: Cascade)
+  orderItem       PurchaseOrderItem @relation(fields: [orderItemId], references: [id], onDelete: Restrict)
+  material        Material        @relation(fields: [materialId], references: [id], onDelete: Restrict)
+
+  @@map("purchase_return_items")
+}
+
+model Inventory {
+  id              String    @id @default(uuid())
+  materialId      String
+  warehouseId     String
+  quantity        Float     @default(0)
+  reservedQty     Float     @default(0)
+  lastInDate      DateTime?
+  lastOutDate     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  material        Material  @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  warehouse       Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+
+  @@unique([materialId, warehouseId])
+  @@map("inventories")
+}
+
+model InventoryTransaction {
+  id              String    @id @default(uuid())
+  materialId      String
+  warehouseId     String
+  type            String
+  quantity        Float
+  beforeQty       Float
+  afterQty        Float
+  refType         String?
+  refId           String?
+  remark          String?
+  createdAt       DateTime  @default(now())
+  createdBy       String?
+
+  material        Material  @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  warehouse       Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+
+  @@map("inventory_transactions")
+}
+
+model InventoryAlert {
+  id              String    @id @default(uuid())
+  materialId      String
+  warehouseId     String
+  type            String
+  currentQty      Float
+  threshold       Float
+  isResolved      Boolean   @default(false)
+  resolvedAt      DateTime?
+  resolvedBy      String?
+  remark          String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  material        Material  @relation(fields: [materialId], references: [id], onDelete: Cascade)
+  warehouse       Warehouse @relation(fields: [warehouseId], references: [id], onDelete: Cascade)
+
+  @@map("inventory_alerts")
 }
