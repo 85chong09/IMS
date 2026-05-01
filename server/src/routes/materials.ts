@@ -1,6 +1,6 @@
 import { Router, Response } from 'express';
 import { body, query, validationResult } from 'express-validator';
-import { prisma } from '../index';
+import prisma from '../prisma';
 import { authMiddleware, AuthRequest } from '../middleware/auth';
 
 const router = Router();
