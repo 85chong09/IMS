@@ -14,6 +14,12 @@ export interface PurchaseReturnItemForm {
   quantity: number
   reason?: string
   remark?: string
+  unitPrice?: number
+  amount?: number
+  selected?: boolean
+  material?: any
+  orderItem?: any
+  inventoryQty?: number
 }
 
 export interface PurchaseReturnForm {

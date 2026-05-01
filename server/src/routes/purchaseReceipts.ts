@@ -197,7 +197,7 @@ router.post(
 
       const receiptNo = await generateReceiptNo();
 
-      const validItems = [];
+      const validItems: any[] = [];
       let totalQty = 0;
       let totalAmount = 0;
 

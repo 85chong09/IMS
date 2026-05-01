@@ -15,6 +15,9 @@ export interface PurchaseOrderItemForm {
   quantity: number
   unitPrice: number
   remark?: string
+  amount?: number
+  material?: any
+  selected?: boolean
 }
 
 export interface PurchaseOrderForm {

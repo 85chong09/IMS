@@ -13,6 +13,11 @@ export interface PurchaseReceiptItemForm {
   orderItemId: string
   quantity: number
   remark?: string
+  unitPrice?: number
+  amount?: number
+  selected?: boolean
+  material?: any
+  orderItem?: any
 }
 
 export interface PurchaseReceiptForm {

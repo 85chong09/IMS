@@ -213,7 +213,7 @@ router.post(
 
       const orderNo = await generateOrderNo();
 
-      const validItems = [];
+      const validItems: any[] = [];
       let totalAmount = 0;
 
       for (const item of items) {
@@ -389,7 +389,7 @@ router.put(
           });
 
           let totalAmount = 0;
-          const validItems = [];
+          const validItems: any[] = [];
 
           for (const item of items) {
             const material = await tx.material.findUnique({

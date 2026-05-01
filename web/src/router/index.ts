@@ -146,6 +146,60 @@ const routes: RouteRecordRaw[] = [
             meta: { title: '库存提醒' }
           }
         ]
+      },
+      {
+        path: 'customer',
+        name: 'Customer',
+        redirect: '/customer/list',
+        meta: { title: '客户管理', icon: 'User' },
+        children: [
+          {
+            path: 'list',
+            name: 'CustomerList',
+            component: () => import('@/views/customer/list.vue'),
+            meta: { title: '客户列表' }
+          }
+        ]
+      },
+      {
+        path: 'sales',
+        name: 'Sales',
+        redirect: '/sales/order',
+        meta: { title: '销售管理', icon: 'Goods' },
+        children: [
+          {
+            path: 'order',
+            name: 'SalesOrder',
+            component: () => import('@/views/sales/order.vue'),
+            meta: { title: '销售订单' }
+          },
+          {
+            path: 'outbound',
+            name: 'SalesOutbound',
+            component: () => import('@/views/sales/outbound.vue'),
+            meta: { title: '销售出库' }
+          },
+          {
+            path: 'return',
+            name: 'SalesReturn',
+            component: () => import('@/views/sales/return.vue'),
+            meta: { title: '销售售后' }
+          }
+        ]
+      },
+      {
+        path: 'promotion',
+        name: 'Promotion',
+        redirect: '/promotion/price-level',
+        meta: { title: '促销活动', icon: 'Discount' },
+        children: [
+          {
+            path: 'price-level',
+            name: 'PriceLevel',
+            component: () => import('@/views/promotion/price-level.vue'),
+            meta: { title: '价格等级' }
+          }
+        ]
       }
     ]
   }

@@ -202,7 +202,7 @@ router.post(
 
       const returnNo = await generateReturnNo();
 
-      const validItems = [];
+      const validItems: any[] = [];
       let totalQty = 0;
       let totalAmount = 0;
 
