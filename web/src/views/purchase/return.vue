@@ -380,7 +380,7 @@ const loadData = async () => {
 
 const loadOrders = async () => {
   try {
-    const res = await purchaseOrderApi.getList({ page: 1, pageSize: 1000, status: 'completed' })
+    const res = await purchaseOrderApi.getList({ page: 1, pageSize: 100, status: 'completed' })
     if (res.success) {
       orderList.value = res.data.list.filter((order: any) => 
         order.items.some((item: any) => item.receivedQty > item.returnedQty)
@@ -393,7 +393,7 @@ const loadOrders = async () => {
 
 const loadWarehouses = async () => {
   try {
-    const res = await warehouseApi.getList({ page: 1, pageSize: 1000 })
+    const res = await warehouseApi.getList({ page: 1, pageSize: 100 })
     if (res.success) {
       warehouseList.value = res.data.list
     }
@@ -433,7 +433,7 @@ const handleOrderChange = async (orderId: string) => {
       
       let inventoryMap: Record<string, number> = {}
       if (form.warehouseId) {
-        const invRes = await inventoryApi.getByWarehouse(form.warehouseId, { page: 1, pageSize: 1000 })
+        const invRes = await inventoryApi.getByWarehouse(form.warehouseId, { page: 1, pageSize: 100 })
         if (invRes.success) {
           inventoryMap = invRes.data.list.reduce((map: any, inv: any) => {
             map[inv.materialId] = inv.quantity

@@ -429,7 +429,7 @@ const loadSummary = async () => {
 
 const loadWarehouses = async () => {
   try {
-    const res = await warehouseApi.getList({ page: 1, pageSize: 1000 })
+    const res = await warehouseApi.getList({ page: 1, pageSize: 100 })
     if (res.success) {
       warehouseList.value = res.data.list
     }

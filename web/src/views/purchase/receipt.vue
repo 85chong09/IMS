@@ -358,7 +358,7 @@ const loadData = async () => {
 
 const loadOrders = async () => {
   try {
-    const res = await purchaseOrderApi.getList({ page: 1, pageSize: 1000, status: 'shipped' })
+    const res = await purchaseOrderApi.getList({ page: 1, pageSize: 100, status: 'shipped' })
     if (res.success) {
       orderList.value = res.data.list
     }
@@ -369,7 +369,7 @@ const loadOrders = async () => {
 
 const loadWarehouses = async () => {
   try {
-    const res = await warehouseApi.getList({ page: 1, pageSize: 1000 })
+    const res = await warehouseApi.getList({ page: 1, pageSize: 100 })
     if (res.success) {
       warehouseList.value = res.data.list
     }
