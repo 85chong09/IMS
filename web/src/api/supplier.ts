@@ -36,6 +36,10 @@ export const supplierApi = {
     return request.get('/suppliers', { params })
   },
 
+  getAll: () => {
+    return request.get('/suppliers/all')
+  },
+
   getById: (id: string) => {
     return request.get(`/suppliers/${id}`)
   },

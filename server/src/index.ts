@@ -20,6 +20,10 @@ import salesOrderRoutes from './routes/salesOrders';
 import salesOutboundRoutes from './routes/salesOutbounds';
 import salesReturnRoutes from './routes/salesReturns';
 import priceLevelRoutes from './routes/priceLevels';
+import invoiceRoutes from './routes/invoices';
+import paymentRoutes from './routes/payments';
+import expenseRoutes from './routes/expenses';
+import profitRoutes from './routes/profits';
 import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
@@ -48,6 +52,10 @@ app.use('/api/sales-orders', salesOrderRoutes);
 app.use('/api/sales-outbounds', salesOutboundRoutes);
 app.use('/api/sales-returns', salesReturnRoutes);
 app.use('/api/price-levels', priceLevelRoutes);
+app.use('/api/invoices', invoiceRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/expenses', expenseRoutes);
+app.use('/api/profits', profitRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: '进销存系统后端服务运行正常' });

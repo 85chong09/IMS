@@ -38,7 +38,13 @@ export const ROUTES = {
   SALES_RETURN: '/sales/return',
 
   PROMOTION: '/promotion',
-  PROMOTION_PRICE_LEVEL: '/promotion/price-level'
+  PROMOTION_PRICE_LEVEL: '/promotion/price-level',
+
+  FINANCE: '/finance',
+  FINANCE_INVOICE: '/finance/invoice',
+  FINANCE_PAYMENT: '/finance/payment',
+  FINANCE_EXPENSE: '/finance/expense',
+  FINANCE_PROFIT: '/finance/profit'
 } as const
 
 export type RouteKey = keyof typeof ROUTES

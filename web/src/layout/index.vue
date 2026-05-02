@@ -105,6 +105,17 @@
           </template>
           <el-menu-item index="/promotion/price-level">价格等级</el-menu-item>
         </el-sub-menu>
+
+        <el-sub-menu index="finance">
+          <template #title>
+            <el-icon><Money /></el-icon>
+            <span>财务管理</span>
+          </template>
+          <el-menu-item index="/finance/invoice">应收应付</el-menu-item>
+          <el-menu-item index="/finance/payment">收付款管理</el-menu-item>
+          <el-menu-item index="/finance/expense">日常开销</el-menu-item>
+          <el-menu-item index="/finance/profit">利润分析</el-menu-item>
+        </el-sub-menu>
       </el-menu>
     </el-aside>
 

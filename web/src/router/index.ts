@@ -201,6 +201,38 @@ const routes: RouteRecordRaw[] = [
             meta: { title: '价格等级' }
           }
         ]
+      },
+      {
+        path: 'finance',
+        name: 'Finance',
+        redirect: ROUTES.FINANCE_INVOICE,
+        meta: { title: '财务管理', icon: 'Money' },
+        children: [
+          {
+            path: 'invoice',
+            name: 'FinanceInvoice',
+            component: () => import('@/views/finance/invoice.vue'),
+            meta: { title: '应收应付' }
+          },
+          {
+            path: 'payment',
+            name: 'FinancePayment',
+            component: () => import('@/views/finance/payment.vue'),
+            meta: { title: '收付款管理' }
+          },
+          {
+            path: 'expense',
+            name: 'FinanceExpense',
+            component: () => import('@/views/finance/expense.vue'),
+            meta: { title: '日常开销' }
+          },
+          {
+            path: 'profit',
+            name: 'FinanceProfit',
+            component: () => import('@/views/finance/profit.vue'),
+            meta: { title: '利润分析' }
+          }
+        ]
       }
     ]
   }

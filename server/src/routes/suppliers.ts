@@ -7,6 +7,30 @@ const router = Router();
 
 router.use(authMiddleware);
 
+router.get('/all', async (req: AuthRequest, res: Response) => {
+  try {
+    const suppliers = await prisma.supplier.findMany({
+      where: { status: true },
+      orderBy: { createdAt: 'desc' }
+    });
+
+    res.json({
+      success: true,
+      data: suppliers.map(s => ({
+        id: s.id,
+        name: s.name,
+        code: s.code
+      }))
+    });
+  } catch (error) {
+    console.error('获取所有供应商错误:', error);
+    res.status(500).json({
+      success: false,
+      message: '获取供应商列表失败'
+    });
+  }
+});
+
 router.get(
   '/',
   [

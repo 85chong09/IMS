@@ -88,6 +88,7 @@ model Material {
   inventories Inventory[]
   inventoryTransactions InventoryTransaction[]
   inventoryAlerts InventoryAlert[]
+  invoiceItems InvoiceItem[]
 
   @@map("materials")
 }
@@ -168,6 +169,8 @@ model Supplier {
 
   purchaseOrders PurchaseOrder[]
   supplierMaterials SupplierMaterial[]
+  invoices        Invoice[]
+  payments        Payment[]
 
   @@map("suppliers")
 }
@@ -393,6 +396,8 @@ model Customer {
 
   salesOrders     SalesOrder[]
   salesReturns    SalesReturn[]
+  invoices        Invoice[]
+  payments        Payment[]
 
   @@map("customers")
 }
@@ -574,4 +579,148 @@ model SalesReturnItem {
   material        Material        @relation(fields: [materialId], references: [id], onDelete: Restrict)
 
   @@map("sales_return_items")
+}
+
+model Invoice {
+  id              String          @id @default(uuid())
+  invoiceNo       String          @unique
+  type            String
+  status          String          @default("PENDING")
+  
+  orderId         String?
+  orderType       String?
+  
+  customerId      String?
+  supplierId      String?
+  
+  totalAmount     Float           @default(0)
+  paidAmount      Float           @default(0)
+  remainingAmount Float           @default(0)
+  
+  invoiceDate     DateTime        @default(now())
+  dueDate         DateTime?
+  cancelledAt     DateTime?
+  cancelledBy     String?
+  
+  remark          String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  createdBy       String?
+  
+  customer        Customer?       @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  supplier        Supplier?       @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  
+  payments        Payment[]
+  invoiceItems    InvoiceItem[]
+  paymentWriteOffs PaymentWriteOff[]
+
+  @@map("invoices")
+}
+
+model InvoiceItem {
+  id              String          @id @default(uuid())
+  invoiceId       String
+  orderItemId     String?
+  materialId      String
+  
+  quantity        Float
+  unitPrice       Float
+  amount          Float
+  
+  remark          String?
+  
+  invoice         Invoice         @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+  material        Material        @relation(fields: [materialId], references: [id], onDelete: Restrict)
+
+  @@map("invoice_items")
+}
+
+model Payment {
+  id              String          @id @default(uuid())
+  paymentNo       String          @unique
+  type            String
+  method          String          @default("OTHER")
+  
+  invoiceId       String?
+  
+  customerId      String?
+  supplierId      String?
+  
+  amount          Float           @default(0)
+  writeOffAmount  Float           @default(0)
+  
+  paymentDate     DateTime        @default(now())
+  receiptNo       String?
+  payer           String?
+  payee           String?
+  
+  remark          String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  createdBy       String?
+  
+  invoice         Invoice?        @relation(fields: [invoiceId], references: [id], onDelete: SetNull)
+  customer        Customer?       @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  supplier        Supplier?       @relation(fields: [supplierId], references: [id], onDelete: SetNull)
+  
+  paymentWriteOffs PaymentWriteOff[]
+
+  @@map("payments")
+}
+
+model PaymentWriteOff {
+  id              String          @id @default(uuid())
+  paymentId       String
+  invoiceId       String
+  
+  amount          Float           @default(0)
+  writeOffDate    DateTime        @default(now())
+  
+  remark          String?
+  createdAt       DateTime        @default(now())
+  createdBy       String?
+  
+  payment         Payment         @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  invoice         Invoice         @relation(fields: [invoiceId], references: [id], onDelete: Restrict)
+
+  @@map("payment_write_offs")
+}
+
+model ExpenseCategory {
+  id              String          @id @default(uuid())
+  name            String
+  code            String?
+  parentId        String?
+  description     String?
+  sortOrder       Int             @default(0)
+  status          Boolean         @default(true)
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  
+  parent          ExpenseCategory? @relation("ExpenseCategoryParent", fields: [parentId], references: [id], onDelete: Cascade)
+  children        ExpenseCategory[] @relation("ExpenseCategoryParent")
+  expenses        Expense[]
+
+  @@map("expense_categories")
+}
+
+model Expense {
+  id              String          @id @default(uuid())
+  expenseNo       String          @unique
+  categoryId      String
+  amount          Float           @default(0)
+  
+  expenseDate     DateTime        @default(now())
+  description     String?
+  payer           String?
+  receiptNo       String?
+  
+  remark          String?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  createdBy       String?
+  
+  category        ExpenseCategory @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@map("expenses")
 }
