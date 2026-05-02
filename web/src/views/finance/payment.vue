@@ -337,7 +337,7 @@
     </el-dialog>
 
     <el-dialog v-model="writeOffDialogVisible" title="勾销发票" width="800px">
-      <el-form :label-width="100px">
+      <el-form label-width="100px">
         <el-form-item label="收付款单号">
           <span>{{ currentPayment?.paymentNo }}</span>
         </el-form-item>
