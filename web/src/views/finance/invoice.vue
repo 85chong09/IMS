@@ -424,7 +424,7 @@ const pagination = reactive({
 })
 
 const statisticsForm = reactive({
-  period: 'month'
+  period: 'month' as 'day' | 'week' | 'month' | 'quarter' | 'year'
 })
 
 const statistics = reactive({
@@ -496,7 +496,9 @@ const loadStatistics = async () => {
 const loadData = async () => {
   loading.value = true
   try {
-    const type = activeTab.value === 'receivable' ? 'RECEIVABLE' : activeTab.value === 'payable' ? 'PAYABLE' : undefined
+    const type: 'RECEIVABLE' | 'PAYABLE' | undefined = 
+      activeTab.value === 'receivable' ? 'RECEIVABLE' : 
+      activeTab.value === 'payable' ? 'PAYABLE' : undefined
     
     const params = {
       page: pagination.page,
@@ -615,14 +617,14 @@ const handleSubmit = async () => {
       try {
         const submitData = { ...form }
         
-        let res
+        let res: any
         if (isEdit.value) {
           // res = await invoiceApi.update(currentEditId.value, submitData)
         } else {
           res = await invoiceApi.create(submitData)
         }
 
-        if (res.success) {
+        if (res && res.success) {
           ElMessage.success(isEdit.value ? '更新成功' : '创建成功')
           dialogVisible.value = false
           loadData()

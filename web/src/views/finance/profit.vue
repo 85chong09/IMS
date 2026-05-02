@@ -278,13 +278,13 @@ const topProductsLoading = ref(false)
 const topCustomersLoading = ref(false)
 
 const activeTab = ref('material')
-const trendPeriod = ref('month')
+const trendPeriod = ref<'day' | 'month' | 'year'>('month')
 const topLimit = ref(10)
 
 const customerList = ref<any[]>([])
 
 const queryForm = reactive({
-  period: 'month',
+  period: 'month' as 'day' | 'week' | 'month' | 'quarter' | 'year',
   customerId: undefined as string | undefined
 })
 

@@ -24,6 +24,7 @@ import invoiceRoutes from './routes/invoices';
 import paymentRoutes from './routes/payments';
 import expenseRoutes from './routes/expenses';
 import profitRoutes from './routes/profits';
+import dashboardRoutes from './routes/dashboard';
 import { errorHandler } from './middleware/errorHandler';
 
 const app = express();
@@ -56,6 +57,7 @@ app.use('/api/invoices', invoiceRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/expenses', expenseRoutes);
 app.use('/api/profits', profitRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: '进销存系统后端服务运行正常' });
